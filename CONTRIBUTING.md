@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for contributing to `presales-agent-skills`!
+Thank you for contributing to `enterprise-agent-skills`!
 
 ## Guidelines
 

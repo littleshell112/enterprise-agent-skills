@@ -1,5 +1,5 @@
 {
-  "name": "presales-agent-skills",
+  "name": "enterprise-agent-skills",
   "owner": {
     "name": "littleshell112"
   },
@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "presales-agent-skills",
+      "name": "enterprise-agent-skills",
       "description": "Core collection of 13 enterprise presales, delivery, and project management skills.",
       "source": "./",
       "skills": [

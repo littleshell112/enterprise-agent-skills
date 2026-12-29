@@ -1,4 +1,4 @@
-# presales-agent-skills
+# enterprise-agent-skills
 
 面向政企售前、项目经理与交付团队的可复用 **Agent Skills 合集（13 个核心 Skill）**——覆盖“材料解析 → 申报与方案 → 文档/演示/验收交付 → 客户协同与项目管理”全链路（MIT 协议，完全脱敏，无硬编码凭据）。
 
@@ -32,11 +32,11 @@
 
 ```bash
 # 安装整个合集
-npx skills add littleshell112/presales-agent-skills
+npx skills add littleshell112/enterprise-agent-skills
 
 # 按需安装单个 Skill
-npx skills add littleshell112/presales-agent-skills --skill docx-pipeline
-npx skills add littleshell112/presales-agent-skills --skill grant-proposal-kit
+npx skills add littleshell112/enterprise-agent-skills --skill docx-pipeline
+npx skills add littleshell112/enterprise-agent-skills --skill grant-proposal-kit
 ```
 
 ## 公私分离配置（推荐用法）
