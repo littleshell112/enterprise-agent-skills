@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mineru": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--no-project",
+        "python",
+        "-c",
+        "import os, pathlib, runpy; p = pathlib.Path(os.environ.get('PLUGIN_ROOT', '.')) / 'launch_mineru.py'; p = p if p.is_file() else pathlib.Path('.agents/plugins/mineru/launch_mineru.py'); runpy.run_path(str(p), run_name='__main__')"
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "forbidden_terms": ["待核定", "待测算"],
+  "forbidden_section_refs": ["2.1", "2.2"],
+  "required_modules": ["统一门户与登录", "服务预约与办理", "数据质量管理", "设备接入与运维"],
+  "no_mermaid": false,
+  "require_budget": true,
+  "expected_budget_min": 300,
+  "expected_budget_max": 400
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "政企建设方案编制"
+  short_description: "从会议纪要与需求资料编制政企建设方案，细化功能配置、场景价值、预算与交付"
+  default_prompt: "使用 $gov-enterprise-scheme，根据提供的会议纪要、需求清单和参考资料，编制或深化政企建设方案，明确建设实现、使用场景、工作量及交付。"

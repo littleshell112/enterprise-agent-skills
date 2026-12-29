@@ -1,0 +1,6 @@
+{
+  "name": "mineru",
+  "displayName": "MinerU MCP",
+  "description": "MinerU document parsing and OCR MCP server (reads MINERU_API_TOKEN from environment or workspace .env).",
+  "version": "1.0.0"
+}

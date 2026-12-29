@@ -1,0 +1,16 @@
+{
+  "l0_active_dir": "02 Areas/Memory/L0_Active",
+  "l0_closed_dir": "02 Areas/Memory/L0_Closed",
+  "l1_dir": "02 Areas/Memory/L1",
+  "l1_catalog": "02 Areas/Memory/L1_CATALOG.md",
+  "memory_index": "02 Areas/Memory/MEMORY_INDEX.md",
+  "projects_dir": "01 Project",
+  "archives_dir": "04 Archives",
+  "raw_dir": "05 Raw",
+  "contacts_dir": "02 Areas/Contacts",
+  "contacts_index": "02 Areas/Contacts/index.md",
+  "person_dir": "02 Areas/Contacts/people",
+  "external_cloud_exts": [".docx", ".pptx", ".mp4", ".mp3"],
+  "l0_active_max_bytes": 15360,
+  "l0_current_status_max_bytes": 5120
+}

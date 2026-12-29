@@ -1,0 +1,50 @@
+{
+  "name": "presales-agent-skills",
+  "description": "Reusable, sanitized Agent Skills for enterprise presales, project management, document drafting, and local knowledge workflows.",
+  "owner": {
+    "name": "littleshell112"
+  },
+  "version": "1.0.0",
+  "skills": [
+    {
+      "name": "client-diplomat",
+      "path": "skills/client-diplomat",
+      "description": "Draft or review B2B/enterprise client communications with clear fact, contract, and delivery boundaries."
+    },
+    {
+      "name": "expense-gen",
+      "path": "skills/expense-gen",
+      "description": "Convert Excel expense reimbursement sheets (.xlsx/.xlsm) into itemized and grouped Markdown explanations."
+    },
+    {
+      "name": "ppt-page-draft",
+      "path": "skills/ppt-page-draft",
+      "description": "Draft slide-ready Markdown outlines split into on-slide content and speaker notes."
+    },
+    {
+      "name": "ppt-rules",
+      "path": "skills/ppt-rules",
+      "description": "Layout and quality gates when rendering Markdown slide drafts with ppt-master."
+    },
+    {
+      "name": "gov-enterprise-scheme",
+      "path": "skills/gov-enterprise-scheme",
+      "description": "Author, deepen, and audit enterprise/government solution proposals with read-only budget and structure checks."
+    },
+    {
+      "name": "memory-dream",
+      "path": "skills/memory-dream",
+      "description": "Read-only health audit and change radar for local Markdown memory and contact vaults."
+    },
+    {
+      "name": "dingtalk",
+      "path": "skills/dingtalk",
+      "description": "Unified DingTalk MCP CLI for Docs, AI Tables, Contacts, and Calendar with destructive-tool circuit breakers."
+    },
+    {
+      "name": "briefing",
+      "path": "skills/briefing",
+      "description": "Generate internal/executive weekly reports, monthly deck outlines, and performance self-reviews."
+    }
+  ]
+}

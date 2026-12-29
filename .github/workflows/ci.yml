@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check repository hygiene, frontmatter, and secret patterns
+        run: python scripts/check_repo.py
+
+      - name: Run dingtalk unit tests
+        run: python -m unittest discover -s skills/dingtalk/tests -v
+
+      - name: Run briefing unit tests
+        run: python -m unittest discover -s skills/briefing/tests -v
+
+      - name: Validate briefing contract fixtures
+        run: python skills/briefing/scripts/validate_contract.py
+
+      - name: Run memory-dream unit tests
+        run: python -m unittest discover -s skills/memory-dream/tests -v
+
+      - name: Run gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

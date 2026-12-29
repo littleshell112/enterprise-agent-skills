@@ -1,0 +1,83 @@
+{
+  "fixtures": [
+    {
+      "id": "weekly-internal-valid",
+      "report_type": "weekly_internal",
+      "valid": true,
+      "text": "个人周报格式：\n张三\n\n【本周工作】\n1、项目A：完成需求确认。\n\n【下周计划】\n1、项目A：提交实施计划，责任人张三，计划周五完成。\n\n【需协调解决的问题】\n暂无"
+    },
+    {
+      "id": "weekly-boss-valid-category-points",
+      "report_type": "weekly_boss",
+      "valid": true,
+      "text": "### 团队汇报\n\n* **上周：**\n  * **项目A：**\n    * **事项1**：完成需求确认，锁定关键里程碑。\n  * **项目B：**\n    * **事项2**：完成资源协调，【锁定测试资源】。\n\n* **本周/月待办：**\n  * **项目A：**\n    * 提交实施计划，计划周五完成。\n  * **项目B：**\n    * 安排现场调研。"
+    },
+    {
+      "id": "weekly-boss-retired-headings-rejected",
+      "report_type": "weekly_boss",
+      "valid": false,
+      "text": "### 团队汇报\n\n一、本周重点工作\n1、完成重点项目需求确认。\n\n* **上周：**\n  * **项目A：**\n    * 完成需求确认。\n\n* **本周/月待办：**\n  * **项目A：**\n    * 提交实施计划。"
+    },
+    {
+      "id": "weekly-boss-current-status-rejected",
+      "report_type": "weekly_boss",
+      "valid": false,
+      "text": "### 团队汇报\n\n* **上周：**\n  * **项目A：**\n    * 完成需求确认。\n当前状态：受控推进。\n\n* **本周/月待办：**\n  * **项目A：**\n    * 提交实施计划。"
+    },
+    {
+      "id": "weekly-internal-dingtalk-fallback",
+      "report_type": "weekly_internal",
+      "valid": true,
+      "required_phrases": ["钉钉数据未纳入"],
+      "text": "个人周报格式：\n张三\n\n【本周工作】\n1、项目A：完成本地资料整理。钉钉数据未纳入，本次结论可能缺少最新协作更新。\n\n【下周计划】\n1、项目A：补齐钉钉字段。\n\n【需协调解决的问题】\n1、待确认钉钉访问权限。"
+    },
+    {
+      "id": "collapsed-numbered-items-rejected",
+      "report_type": "weekly_internal",
+      "valid": false,
+      "text": "个人周报格式：\n张三\n\n【本周工作】 1、项目A：完成需求确认。 2、项目B：完成方案修订。\n\n【下周计划】\n1、项目A：提交实施计划。\n\n【需协调解决的问题】\n暂无"
+    },
+    {
+      "id": "live-dingtalk-personal-summary-rejected",
+      "report_type": "weekly_internal",
+      "valid": false,
+      "text": "【责任人】\n张三\n\n【本周工作】\n【本周工作】 1、示例智慧园区项目：完成方案对齐。\n\n【下周计划】\n1、示例智慧园区项目：锁定算力排期。\n\n【需协调解决的问题】\n暂无"
+    },
+    {
+      "id": "live-dingtalk-personal-summary-normalized",
+      "report_type": "weekly_internal",
+      "valid": true,
+      "text": "个人周报格式：\n张三\n\n【本周工作】\n1、示例智慧园区项目：完成方案对齐。\n\n【下周计划】\n1、示例智慧园区项目：目标：锁定算力排期；关键动作：在周二例会确认测试资源；时间节点：2026-09-01。\n\n【需协调解决的问题】\n暂无"
+    },
+    {
+      "id": "legacy-four-section-rejected",
+      "report_type": "weekly_boss",
+      "valid": false,
+      "text": "一、上周关键进展\n二、本周重点安排\n三、重点项目情况\n四、当前风险和卡点"
+    },
+    {
+      "id": "weekly-boss-missing-sections-rejected",
+      "report_type": "weekly_boss",
+      "valid": false,
+      "text": "### 团队汇报\n\n* **上周：**\n  * **项目A：**\n    * 完成需求确认。"
+    },
+    {
+      "id": "performance-review-valid-score-4",
+      "report_type": "performance_review",
+      "valid": true,
+      "text": "个人绩效考核表：\n姓名：张三\n部门：项目交付部\n岗位：职员\n考核月份：2026年11月\n建议自评分数：4分（核心交付节点按期达成且完成关键回款推进）\n\n【工作结果】\n1、示例智慧园区项目：完成阶段验收资料归档并锁定关键交付节点。\n\n【工作效率】\n1、标书与方案交付：通过标准化模板将响应周期缩短 30%。\n\n【工作态度】\n1、风险前置闭环：提前识别集成方接口缺口并组织三方对齐，避免进度顺延。\n\n【团队协作与沟通】\n1、跨部门协同：建立研发与商务双周对齐机制，明确交付与回款边界。\n\n【个人成长】\n1、方法论沉淀：完成个人汇报与绩效自评自动化规范，待进一步提升跨项目并行排期精度。\n\n【加减分项】\n无"
+    },
+    {
+      "id": "performance-review-score-5-missing-bonus-case-rejected",
+      "report_type": "performance_review",
+      "valid": false,
+      "text": "个人绩效考核表：\n姓名：张三\n部门：项目交付部\n岗位：职员\n考核月份：2026年11月\n建议自评分数：5分（业绩突出）\n\n【工作结果】\n1、示例智慧园区项目：完成阶段验收资料归档。\n\n【工作效率】\n1、按期完成全部里程碑。\n\n【工作态度】\n1、主动识别并解决项目风险。\n\n【团队协作与沟通】\n1、组织多方对齐会议。\n\n【个人成长】\n1、沉淀项目复盘规范。\n\n【加减分项】\n无"
+    },
+    {
+      "id": "performance-review-missing-label-rejected",
+      "report_type": "performance_review",
+      "valid": false,
+      "text": "个人绩效考核表：\n姓名：张三\n考核月份：2026年11月\n建议自评分数：3分（达到岗位预期）\n\n【工作结果】\n1、完成本月项目交付。\n\n【工作效率】\n1、按期完成节点。\n\n【工作态度】\n1、跟进风险闭环。\n\n【团队协作与沟通】\n1、配合研发完成对齐。\n\n【加减分项】\n无"
+    }
+  ]
+}

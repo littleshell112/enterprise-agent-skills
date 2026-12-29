@@ -1,0 +1,6 @@
+{
+  "name": "drawio",
+  "displayName": "Draw.io MCP",
+  "description": "Draw.io diagram editing and preview MCP server via npx.",
+  "version": "1.0.0"
+}
