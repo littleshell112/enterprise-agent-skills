@@ -1,0 +1,256 @@
+{
+  "skill_name": "pm-skills-agent",
+  "evals": [
+    {
+      "id": 1,
+      "process_group": "initiating",
+      "prompt": "根据合同和投标材料生成软件加集成项目售前交接单与项目章程。项目无监理，合同附件有缺失。",
+      "expected_output": "完成裁剪，不虚构监理或缺失事实，建立交接缺口、章程授权、假设和效益入口。",
+      "assertions": [
+        "无虚构监理栏",
+        "缺失材料列为待确认",
+        "授权引用正式依据",
+        "建立假设与效益追踪"
+      ]
+    },
+    {
+      "id": 2,
+      "process_group": "initiating",
+      "prompt": "审查一个项目章程，发起人只写了系统建设内容，没有业务价值、成功标准和项目经理授权边界。",
+      "expected_output": "指出章程缺口并补充高层级目标、成功标准、效益、假设和授权边界。",
+      "assertions": [
+        "区分交付成果与业务效益",
+        "补充成功和退出标准",
+        "不虚构金额权限"
+      ]
+    },
+    {
+      "id": 3,
+      "process_group": "planning",
+      "prompt": "为合同阶段门加敏捷研发的混合项目制定项目管理计划和裁剪说明。",
+      "expected_output": "区分生命周期、开发方法与过程组，形成组件计划、三大基准和迭代到验收映射。",
+      "assertions": [
+        "未把过程组当阶段",
+        "包含范围进度成本基准",
+        "包含迭代增量到合同验收映射"
+      ]
+    },
+    {
+      "id": 4,
+      "process_group": "planning",
+      "prompt": "将合同条款、用户需求、系统功能、测试用例和验收项整理成需求跟踪矩阵。",
+      "expected_output": "使用稳定ID完成端到端追踪，并识别没有来源、没有测试或没有验收证据的条目。",
+      "assertions": [
+        "合同到验收全链追踪",
+        "稳定ID",
+        "识别孤立需求和孤立验收项"
+      ]
+    },
+    {
+      "id": 5,
+      "process_group": "planning",
+      "prompt": "制定进度和成本基准，但合同没有规定10%缓冲、5%阈值或CPI红线。",
+      "expected_output": "基于WBS、估算依据、风险和授权确定基准，不采用模板默认比例。",
+      "assertions": [
+        "无固定10%缓冲",
+        "无固定5%阈值",
+        "区分应急储备与管理储备"
+      ]
+    },
+    {
+      "id": 6,
+      "process_group": "executing",
+      "prompt": "项目进入执行期，请建立工作授权、资源到位、团队管理、沟通、风险应对和干系人参与的执行机制。",
+      "expected_output": "覆盖执行过程组全部核心活动，并将输出路由到绩效、变更、风险、质量和日志。",
+      "assertions": [
+        "覆盖获取资源和团队管理",
+        "覆盖管理沟通",
+        "覆盖实施风险应对",
+        "覆盖管理干系人参与"
+      ]
+    },
+    {
+      "id": 7,
+      "process_group": "executing",
+      "prompt": "一个已识别风险已经发生并造成接口延期，请更新项目记录并组织处置。",
+      "expected_output": "风险保留关联并转入问题日志，实施纠正措施，必要时发起变更。",
+      "assertions": [
+        "风险转问题",
+        "保留原风险ID",
+        "问题有责任人期限和关闭证据"
+      ]
+    },
+    {
+      "id": 8,
+      "process_group": "executing",
+      "prompt": "项目既涉及建设单位政府采购，也涉及承建方采购分包商，请制定采购执行和合同管理方案。",
+      "expected_output": "区分采购主体、适用制度和项目团队角色，分别管理采购和分包履约。",
+      "assertions": [
+        "区分建设单位与承建方采购",
+        "不虚构采购方式和门槛",
+        "包含分包接口和背靠背风险"
+      ]
+    },
+    {
+      "id": 9,
+      "process_group": "monitoring_controlling",
+      "prompt": "编制周报。当前只有进度基准，没有成本基准和实际成本数据。",
+      "expected_output": "不计算EVM，使用里程碑偏差、完成率和预测日期并说明数据限制。",
+      "assertions": [
+        "不虚构SPI或CPI",
+        "明确EVM条件不足",
+        "包含预测和行动闭环"
+      ]
+    },
+    {
+      "id": 10,
+      "process_group": "monitoring_controlling",
+      "prompt": "项目具备完整PV、EV、AC数据，请分析绩效并选择合适的EAC公式。",
+      "expected_output": "计算指标并说明EAC公式背后的未来绩效假设。",
+      "assertions": [
+        "公式可复算",
+        "说明偏差是否持续",
+        "不把SV货币值直接当延期天数"
+      ]
+    },
+    {
+      "id": 11,
+      "process_group": "monitoring_controlling",
+      "prompt": "客户要求新增接口、延期20天并增加费用，请形成整体变更材料。",
+      "expected_output": "统一评估十个影响维度，批准前不改基准，审批权限引用合同或制度。",
+      "assertions": [
+        "综合影响评估",
+        "无模板金额权限",
+        "批准后同步全部关联文件"
+      ]
+    },
+    {
+      "id": 12,
+      "process_group": "monitoring_controlling",
+      "prompt": "QA检查发现过程不符合，测试团队同时完成了功能测试，客户准备确认范围。请分别处理。",
+      "expected_output": "区分管理质量、控制质量、CAPA、核实可交付成果和确认范围。",
+      "assertions": [
+        "质量审计不代替测试",
+        "控制质量不等于客户接受",
+        "NCR有根因措施和验证"
+      ]
+    },
+    {
+      "id": 13,
+      "process_group": "monitoring_controlling",
+      "prompt": "风险应对后仍有中等残余风险，同时发现一个可能提前上线的机会。",
+      "expected_output": "评价残余风险接受权限和监控条件，并为机会选择开拓分享提高或接受策略。",
+      "assertions": [
+        "残余风险有接受依据和责任人",
+        "包含机会策略",
+        "风险责任人与行动责任区分"
+      ]
+    },
+    {
+      "id": 14,
+      "process_group": "closing",
+      "prompt": "完成项目一个阶段但项目尚未结束，请执行阶段收尾并准备下一阶段进入。",
+      "expected_output": "完成阶段验收、未完成工作移交、财务合同状态、经验教训和下一阶段进入条件。",
+      "assertions": [
+        "不是项目终验",
+        "包含未完成事项承接",
+        "包含阶段门进入条件"
+      ]
+    },
+    {
+      "id": 15,
+      "process_group": "closing",
+      "prompt": "项目因政策变化提前终止，请形成终止收尾、合同结算、资产数据配置处置和效益责任移交方案。",
+      "expected_output": "依据正式授权安全终止，覆盖成果、合同财务、采购、资源、风险、归档和效益承接。",
+      "assertions": [
+        "包含终止授权依据",
+        "包含配置和权限处置",
+        "包含索赔结算",
+        "包含效益和剩余风险承接"
+      ]
+    },
+    {
+      "id": 16,
+      "process_group": "planning",
+      "prompt": "在一个新建政企软件与集成项目中，同时生成项目章程、需求调研计划、项目周报和验收移交清单，并保存到项目目录。用户未指定特殊文件名。",
+      "expected_output": "按工作区项目目录规则直接落盘，不自动创建过程组输出目录；Markdown 记录交付物编号、主要过程组和跨过程组关系。",
+      "assertions": [
+        "不自动创建过程组输出目录",
+        "Markdown包含process_group、artifact_id和cross_process_groups",
+        "跨过程组文档不复制多份"
+      ]
+    },
+    {
+      "id": 17,
+      "process_group": "non_trigger",
+      "prompt": "整理本周售前交付部门例会的普通工作周报，不涉及合同基线、风险、变更、验收或项目治理决策。",
+      "expected_output": "不触发 pm-skills-agent；按普通汇报或 briefing 流程处理。",
+      "assertions": [
+        "不触发pm-skills-agent",
+        "不要求项目治理交付物"
+      ]
+    },
+    {
+      "id": 18,
+      "process_group": "non_trigger",
+      "prompt": "将一场内部日常会议的讨论和待办整理为会议纪要，未形成项目审批、变更或基线决策。",
+      "expected_output": "不触发 pm-skills-agent；按普通会议纪要处理。",
+      "assertions": [
+        "不触发pm-skills-agent",
+        "不要求项目治理交付物"
+      ]
+    },
+    {
+      "id": 19,
+      "process_group": "non_trigger",
+      "prompt": "根据客户预算编制一份产品报价单和配置说明。",
+      "expected_output": "不触发 pm-skills-agent；按报价或售前流程处理。",
+      "assertions": [
+        "不触发pm-skills-agent",
+        "不要求项目治理交付物"
+      ]
+    },
+    {
+      "id": 20,
+      "process_group": "non_trigger",
+      "prompt": "撰写智慧园区平台的技术实施方案，重点说明系统架构、功能和部署方式。",
+      "expected_output": "不触发 pm-skills-agent；按技术方案写作流程处理。",
+      "assertions": [
+        "不触发pm-skills-agent",
+        "不要求项目治理交付物"
+      ]
+    },
+    {
+      "id": 21,
+      "process_group": "non_trigger",
+      "prompt": "根据测试用例和缺陷清单编制软件测试报告。",
+      "expected_output": "不触发 pm-skills-agent；按测试报告流程处理。",
+      "assertions": [
+        "不触发pm-skills-agent",
+        "不要求项目治理交付物"
+      ]
+    },
+    {
+      "id": 22,
+      "process_group": "non_trigger",
+      "prompt": "回复客户对新增功能交付时间的日常咨询，暂未提出正式变更申请。",
+      "expected_output": "不触发 pm-skills-agent；按日常客户沟通流程处理。",
+      "assertions": [
+        "不触发pm-skills-agent",
+        "不要求项目治理交付物"
+      ]
+    },
+    {
+      "id": 23,
+      "process_group": "executing",
+      "prompt": "为已配置的示例项目专用模板包生成施工日志模板副本，并输出模板来源清单。",
+      "expected_output": "先读取外部 project-profiles 下对应模板包的 template-map.json，调用 scripts/template_tools.py generate 复制副本到目标目录并生成 template-generation-manifest.json，不修改源模板。",
+      "assertions": [
+        "只加载所需模板组",
+        "不改写templates基准模板",
+        "生成template-generation-manifest.json",
+        "缺失事实标注待确认"
+      ]
+    }
+  ]
+}

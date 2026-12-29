@@ -4,23 +4,28 @@
     "name": "littleshell112"
   },
   "metadata": {
-    "description": "Reusable, sanitized Agent Skills for enterprise presales, project management, document drafting, and local knowledge workflows.",
-    "version": "1.0.0"
+    "description": "Reusable, sanitized Agent Skills for enterprise presales, project management, document drafting, acceptance, and local knowledge workflows.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "presales-agent-skills",
-      "description": "Core collection of 8 enterprise presales and project management skills.",
+      "description": "Core collection of 13 enterprise presales, delivery, and project management skills.",
       "source": "./",
       "skills": [
-        "./skills/client-diplomat",
-        "./skills/expense-gen",
+        "./skills/markitdown",
+        "./skills/grant-proposal-kit",
+        "./skills/gov-enterprise-scheme",
+        "./skills/docx-pipeline",
         "./skills/ppt-page-draft",
         "./skills/ppt-rules",
-        "./skills/gov-enterprise-scheme",
-        "./skills/memory-dream",
+        "./skills/test-report-writer",
+        "./skills/pm-skills-agent",
+        "./skills/client-diplomat",
+        "./skills/expense-gen",
         "./skills/dingtalk",
-        "./skills/briefing"
+        "./skills/briefing",
+        "./skills/memory-dream"
       ]
     }
   ]

@@ -1,0 +1,83 @@
+{
+  "skill_name": "docx-pipeline",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "检查一份来源不明的技术方案 DOCX 是否符合政企技术文档默认版式，只输出检查报告，不修改原文件。",
+      "expected_output": "生成 JSON 和 Markdown 检查报告，原 DOCX 的哈希保持不变。",
+      "files": [],
+      "assertions": [
+        "检查模式不修改输入 DOCX",
+        "报告包含预设、偏差分类和人工复核事项"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "把一份字体、字号、行距和页边距混乱的 DOCX 统一成 enterprise-technical 版式，输出新文件并验证。",
+      "expected_output": "输出标准化 DOCX 和验证报告；正文字体、字号、段落、页边距符合预设。",
+      "files": [],
+      "assertions": [
+        "输出文件与输入文件分离",
+        "自动验证结果通过",
+        "表格边框和自动宽度已设置"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "按 simple-business 预设整理一份内部说明，添加连续居中页码；如果输出已存在，不允许静默覆盖。",
+      "expected_output": "输出带页码的 DOCX；重复执行时在未指定 --force 的情况下拒绝覆盖。",
+      "files": [],
+      "assertions": [
+        "页脚包含 PAGE 域",
+        "已存在输出不会被静默覆盖"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "把一份使用 Heading 1 到 Heading 8 的技术规范 DOCX 转换为 H1 到 H8 样式，绑定八级自动编号，并在 [[TOC]] 位置生成八级自动目录。",
+      "expected_output": "输出包含 H1-H8 段落样式、共享八级编号定义和 H1-H8 目录映射的 DOCX。",
+      "files": [],
+      "assertions": [
+        "所有标题段落样式名称为 H1-H8",
+        "H1-H8 绑定同一个多级编号定义的 0-7 层",
+        "自动目录域包含 H1,1 到 H8,8 映射",
+        "不存在 Heading 1-8 标题段落残留",
+        "标题层级不存在跳级"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "把 Markdown 转换得到的 DOCX 整理成既符合政企技术文档规范、又有美观封面的 Word：标题居中，下面依次放单位、编写人和日期，正文有清晰层级且不改变内容。",
+      "expected_output": "使用 enterprise-polished 输出新 DOCX；封面标题为二号、封面信息为三号并居中；正文两端对齐、首行缩进两字符；标题有分级留白；完成结构与视觉验收。",
+      "files": [],
+      "assertions": [
+        "原文件保持不变",
+        "封面已有信息不被猜测或改写",
+        "封面块后分页且没有额外空白页",
+        "正文、标题、题注和表格采用不同但协调的版式规则",
+        "机器验证和渲染视觉检查均被明确报告"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "将一份 AI 生成的 Markdown 技术方案（首个 # 是总标题，## 是一级章节）转换为带美观封面的政企标准 Word 文档，单位为“示例科技有限公司”，编写人为“项目交付组”，日期为“2026年8月12日”。",
+      "expected_output": "按需读取 references/md-conversion-guide.md 与 references/visual-design.md，调用 scripts/md_to_docx.py --polished --ai-md 生成 DOCX 及同名 .format.json/.format.md 验收报告。",
+      "files": [],
+      "assertions": [
+        "路由到路径 A（md_to_docx.py --polished --ai-md）",
+        "正确传入封面四要素且不捏造缺失字段",
+        "自动调用同目录 scripts/word_standardizer.py 完成 enterprise-polished 排版与校验"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "把一份手写条款的商务合同 Markdown 转换为 Word，不要生成封面和目录分节，去掉模板自动标题编号，但保留标准页边距和底部居中页码。",
+      "expected_output": "按需读取 references/md-conversion-guide.md，调用 scripts/md_to_docx.py --simple-layout --strip-heading-num 输出 DOCX。",
+      "files": [],
+      "assertions": [
+        "路由到路径 B（md_to_docx.py --simple-layout --strip-heading-num）",
+        "未加载与当前任务无关的八级目录或视觉封面参考文档"
+      ]
+    }
+  ]
+}

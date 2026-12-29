@@ -20,11 +20,13 @@ import json
 import os
 import re
 import sys
+import zipfile
 from pathlib import Path
 from urllib.parse import unquote
 
 SKIP_DIRS = frozenset({".git", "__pycache__", ".pytest_cache", "node_modules", ".venv", "venv", "scratch"})
 TEXT_EXTS = frozenset({".md", ".py", ".json", ".yaml", ".yml", ".toml", ".txt", ".sh", ".ps1", ".example"})
+OFFICE_ZIP_EXTS = frozenset({".docx", ".dotm", ".dotx", ".xlsx", ".xlsm", ".pptx"})
 SELF_PATH = Path(__file__).resolve()
 
 SECRET_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -139,10 +141,28 @@ def check_marketplaces(root: Path) -> list[str]:
 def check_files(root: Path, denylist: list[str]) -> list[str]:
     errors: list[str] = []
     for path in iter_repo_files(root):
-        if path.suffix.lower() not in TEXT_EXTS and path.name not in {"LICENSE", ".gitignore", ".gitattributes", ".env.example"}:
+        rel = path.relative_to(root).as_posix()
+        ext = path.suffix.lower()
+        if ext in OFFICE_ZIP_EXTS:
+            try:
+                with zipfile.ZipFile(path, "r") as zf:
+                    for member in zf.namelist():
+                        if not member.endswith((".xml", ".rels")):
+                            continue
+                        xml_text = zf.read(member).decode("utf-8", errors="ignore")
+                        for code, pattern in SECRET_PATTERNS:
+                            if pattern.search(xml_text):
+                                errors.append(f"[ERROR] {rel}!{member}: matched {code}")
+                        for term in denylist:
+                            if term in xml_text:
+                                errors.append(f"[ERROR] {rel}!{member}: matched private denylist term")
+            except zipfile.BadZipFile:
+                errors.append(f"[ERROR] {rel}: invalid Office ZIP archive")
+            continue
+
+        if ext not in TEXT_EXTS and path.name not in {"LICENSE", ".gitignore", ".gitattributes", ".env.example"}:
             continue
         raw = path.read_bytes()
-        rel = path.relative_to(root).as_posix()
         if raw.startswith(b"\xef\xbb\xbf"):
             errors.append(f"[ERROR] {rel}: UTF-8 BOM detected")
         try:

@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check repository hygiene, frontmatter, and secret patterns
+      - name: Check repository hygiene, frontmatter, Office XML metadata, and secret patterns
         run: python scripts/check_repo.py
 
       - name: Run dingtalk unit tests
@@ -34,6 +34,11 @@ jobs:
 
       - name: Run memory-dream unit tests
         run: python -m unittest discover -s skills/memory-dream/tests -v
+
+      - name: Validate pm-skills-agent and smoke-test external profiles
+        run: |
+          python skills/pm-skills-agent/scripts/validate_skill.py
+          python skills/pm-skills-agent/scripts/test_skill_usability.py
 
       - name: Run gitleaks secret scan
         uses: gitleaks/gitleaks-action@v2
