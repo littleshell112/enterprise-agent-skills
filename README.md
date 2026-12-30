@@ -2,9 +2,9 @@
 
 English | [简体中文](README.zh-CN.md)
 
-[[https://img.shields.io/badge/License-MIT-blue.svg]](LICENSE)
-[[https://img.shields.io/badge/python-3.11+-blue.svg]](https://www.python.org/downloads/)
-[[https://img.shields.io/badge/Agent_Skills-14-green.svg]](#included-skills-14)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![Agent Skills: 14](https://img.shields.io/badge/Agent_Skills-14-green.svg)](#included-skills-14)
 
 A reusable collection of **14 core Agent Skills** built for enterprise presales, project managers, and delivery teams — covering the full workflow from document parsing, grant & solution proposals, bidding & tendering, and Word/PPT/acceptance deliverables to client communication and project governance (MIT-licensed, fully sanitized, zero hardcoded credentials).
 
