@@ -4,19 +4,20 @@ English | [简体中文](README.zh-CN.md)
 
 [[https://img.shields.io/badge/License-MIT-blue.svg]](LICENSE)
 [[https://img.shields.io/badge/python-3.11+-blue.svg]](https://www.python.org/downloads/)
-[[https://img.shields.io/badge/Agent_Skills-13-green.svg]](#included-skills-13)
+[[https://img.shields.io/badge/Agent_Skills-14-green.svg]](#included-skills-14)
 
-A reusable collection of **13 core Agent Skills** built for enterprise presales, project managers, and delivery teams — covering the full workflow from document parsing, grant & solution proposals, and Word/PPT/acceptance deliverables to client communication and project governance (MIT-licensed, fully sanitized, zero hardcoded credentials).
+A reusable collection of **14 core Agent Skills** built for enterprise presales, project managers, and delivery teams — covering the full workflow from document parsing, grant & solution proposals, bidding & tendering, and Word/PPT/acceptance deliverables to client communication and project governance (MIT-licensed, fully sanitized, zero hardcoded credentials).
 
 Each skill follows the standard `skills/<name>/SKILL.md` layout and works with Claude Code, Codex, Cursor, Antigravity IDE, and the `npx skills` CLI.
 
-## Included Skills (13)
+## Included Skills (14)
 
 | Stage | Skill | Summary | Requirements | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Ingestion & Parsing** | [`markitdown`](skills/markitdown/SKILL.md) | Offline batch conversion of Office files, emails, archives, and ebooks to Markdown (wraps Microsoft MarkItDown) | Python 3.11+, `markitdown[all]` (PEP 723) | Ready |
 | **Proposals & Grants** | [`grant-proposal-kit`](skills/grant-proposal-kit/SKILL.md) | Drafting and reviewing government R&D/fiscal grant proposals, scoring-rubric breakdown, and read-only word-count checks | Python 3.11+ stdlib | Ready |
 | **Proposals & Grants** | [`gov-enterprise-scheme`](skills/gov-enterprise-scheme/SKILL.md) | End-to-end or modular government/enterprise solution drafting, deepening, review, and read-only structure/budget checks | Python 3.11+ stdlib | Ready |
+| **Bidding & Tendering** | [`bid-lifecycle`](skills/bid-lifecycle/SKILL.md) | Full-lifecycle bidding guide: procurement requirement drafting & compliance review, bid preparation & evaluation, and Excel 3-sheet alignment checks | Python 3.11+, `openpyxl` (PEP 723, audit script only) | Ready |
 | **Docs & Decks** | [`docx-pipeline`](skills/docx-pipeline/SKILL.md) | Markdown-to-Word conversion, DOCX formatting standardization, H1–H8 auto-numbering/TOC, and automated visual QA | Pandoc ≥3.0, `python-docx` (PEP 723); auto-TOC requires Windows Word | Ready |
 | **Docs & Decks** | [`ppt-page-draft`](skills/ppt-page-draft/SKILL.md) | Converts proposals or meeting notes into dual-section Markdown slide scripts (on-slide copy + speaker notes) | Prompt only | Ready |
 | **Docs & Decks** | [`ppt-rules`](skills/ppt-rules/SKILL.md) | Layout and anti-wrap quality gates when handing Markdown slide drafts to `ppt-master` | Requires [`ppt-master`](https://github.com/hugohe3/ppt-master) | Ready |
@@ -28,11 +29,12 @@ Each skill follows the standard `skills/<name>/SKILL.md` layout and works with C
 | **Collaboration** | [`briefing`](skills/briefing/SKILL.md) | Personal/team weekly reports, executive monthly drafts, and monthly self-reviews (collection + contract validation) | Python 3.11+ stdlib | Config needed |
 | **Memory Governance** | [`memory-dream`](skills/memory-dream/SKILL.md) | Read-only health audits, broken-link checks, and offline curation for local Markdown memory & contact stores | Python 3.11+ stdlib (optional [`MemDock`](https://github.com/littleshell112/MemDock)) | Ready |
 
-## Standalone Flagship Repos & Prerequisites (Not Bundled)
+## External Prerequisites & Companion Repos
 
-- **[`littleshell112/bid-lifecycle`](https://github.com/littleshell112/bid-lifecycle)**: Full-lifecycle government procurement & bidding expert Agent Skill (requirement drafting, RFP review, proposal writing, and bid evaluation), maintained as a standalone repository.
 - **[`littleshell112/MemDock`](https://github.com/littleshell112/MemDock)**: Local-first Markdown memory MCP server; pairs cleanly with `memory-dream`.
 - **[`hugohe3/ppt-master`](https://github.com/hugohe3/ppt-master)** (MIT): PPTX generation engine. Its source code and templates are not vendored here — install it upstream before using `ppt-rules`.
+
+> Note: `bid-lifecycle` was previously maintained solely at [`littleshell112/bid-lifecycle`](https://github.com/littleshell112/bid-lifecycle) and is now also bundled in sanitized form at [`skills/bid-lifecycle/`](skills/bid-lifecycle/SKILL.md).
 
 ## Quick Install
 
@@ -61,6 +63,9 @@ Keep this repository as a **clean, generic core layer** and store organization-s
 ```bash
 uv run --no-project python scripts/check_repo.py
 uv run --no-project python scripts/check_repo.py --denylist-file denylist.local.txt
+
+uv run skills/bid-lifecycle/scripts/audit_tender_workbook.py --help
+uv run --with openpyxl python -m unittest discover -s skills/bid-lifecycle/tests -v
 
 uv run --no-project python -m unittest discover -s skills/dingtalk/tests
 uv run --no-project python -m unittest discover -s skills/briefing/tests

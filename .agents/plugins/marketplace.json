@@ -1,10 +1,10 @@
 {
   "name": "enterprise-agent-skills",
-  "description": "Reusable, sanitized Agent Skills for enterprise presales, project management, document drafting, acceptance, and local knowledge workflows.",
+  "description": "Reusable, sanitized Agent Skills for enterprise presales, bidding/tendering, project management, document drafting, acceptance, and local knowledge workflows.",
   "owner": {
     "name": "littleshell112"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "skills": [
     {
       "name": "markitdown",
@@ -20,6 +20,11 @@
       "name": "gov-enterprise-scheme",
       "path": "skills/gov-enterprise-scheme",
       "description": "Author, deepen, and audit enterprise/government solution proposals with read-only budget and structure checks."
+    },
+    {
+      "name": "bid-lifecycle",
+      "path": "skills/bid-lifecycle",
+      "description": "End-to-end China public procurement and bidding guide covering tender drafting, compliance audit, bid response, bid evaluation, and Excel 3-sheet alignment checks."
     },
     {
       "name": "docx-pipeline",
