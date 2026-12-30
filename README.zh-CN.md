@@ -1,6 +1,10 @@
+# enterprise-agent-skills
+
 [English](README.md) | 简体中文
 
-# enterprise-agent-skills
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![Agent Skills: 14](https://img.shields.io/badge/Agent_Skills-14-green.svg)](#包含的-skills14-个)
 
 面向政企售前、项目经理与交付团队的可复用 **Agent Skills 合集（14 个核心 Skill）**——覆盖“材料解析 → 申报方案 → 招投标 → 文档/演示/验收交付 → 客户协同与项目管理”全链路（MIT 协议，完全脱敏，无硬编码凭据）。
 
